@@ -137,44 +137,63 @@ function drawOutline(d) {
   drop.classList.add("done");
 }
 
-// Position of the marker on the scale. The decision threshold sits in the middle, so the left half
-// reads "plutôt bénigne" and the right half "à explorer", whatever the threshold value is.
-function scalePosition(p, t) {
-  const x = p < t ? 50 * p / t : 50 + 50 * (p - t) / (1 - t);
-  return Math.max(3, Math.min(97, x));
+// Confidence of the result: how far the probability is from the decision threshold.
+function confidence(p, t) {
+  const gap = Math.abs(p - t);
+  return gap >= 0.25 ? "élevée" : gap >= 0.10 ? "modérée" : "faible";
 }
 
 function showResult(d) {
   const bad = d.label === "malignant";
-  const near = Math.abs(d.probability_malignant - d.threshold) < 0.08;
-  const caseLine = currentCase
-    ? `<p class="case">Cas d'exemple : cette masse a été confirmée <strong>${currentCase.diagnostic}</strong>.</p>`
-    : "";
+  const p = d.probability_malignant, t = d.threshold;
+  const pct = Math.round(p * 100), thr = Math.round(t * 100);
+  const conf = confidence(p, t);
+  const word = bad ? "Maligne" : "Bénigne";
+  const todo = bad ? "Biopsie à discuter" : "Surveillance habituelle";
+  let caseChip = "";
+  if (currentCase) {
+    const ok = /malig/i.test(currentCase.diagnostic) === bad;
+    caseChip = `<span class="chip ${ok ? "good" : "warn"}">Diagnostic réel : ${currentCase.diagnostic} ${ok ? "✓" : "✗"}</span>`;
+  }
+  const R = MammoRose.ribbonPath;
   setResult(bad ? "bad" : "ok", `
-    <h3>${bad ? "À explorer" : "Plutôt bénigne"}</h3>
-    <p>${bad
-      ? "L'aspect de la masse fait évoquer une lésion maligne."
-      : "L'aspect de la masse est plutôt en faveur d'une lésion bénigne."}</p>
-    <div class="scale" role="img" aria-label="${bad ? "Repère du côté à explorer" : "Repère du côté plutôt bénigne"}">
-      <div class="scale-track"><span class="scale-mid"></span><span class="scale-mark" id="mark"></span></div>
-      <div class="scale-labels"><span>Plutôt bénigne</span><span>À explorer</span></div>
+    <div class="verdict-row">
+      <svg class="ribbon-gauge" viewBox="0 0 200 262" aria-hidden="true">
+        <defs><linearGradient id="gaugeFill" x1="0" y1="0" x2="1" y2="1">
+          ${bad ? '<stop offset="0" stop-color="#FF8DB8"/><stop offset="1" stop-color="#B8236A"/>'
+                : '<stop offset="0" stop-color="#8fd3b6"/><stop offset="1" stop-color="#2E8B6A"/>'}
+        </linearGradient></defs>
+        <path d="${R}" fill="none" stroke="#f3e3ea" stroke-width="26"/>
+        <path id="gauge" d="${R}" pathLength="100" fill="none" stroke="url(#gaugeFill)" stroke-width="26" stroke-dasharray="0 100"/>
+      </svg>
+      <div class="verdict-text">
+        <span class="res-tag">Masse</span>
+        <h3>${word}</h3>
+        <div class="big-pct"><b id="pct">0</b><span>%</span></div>
+        <span class="pct-label">probabilité de malignité</span>
+      </div>
     </div>
-    ${near ? '<p><span class="near">Résultat proche de la limite : un avis complémentaire est conseillé.</span></p>' : ""}
-    <p class="todo">${bad
-      ? "Conduite suggérée : compléter le bilan, une biopsie peut être discutée."
-      : "Conduite suggérée : poursuivre la surveillance habituelle, en confrontant à l'examen clinique."}</p>
-    <p class="small">Vérifiez que le contour tracé par Rose entoure bien la masse. Si ce n'est pas le cas, ne tenez pas compte de ce résultat et recadrez l'image.</p>
-    ${caseLine}`, true);
-  rose.say((bad
-      ? "À explorer. L'aspect de la masse fait évoquer une lésion maligne. Je vous suggère de compléter le bilan : une biopsie peut être discutée."
-      : "Plutôt bénigne. L'aspect de la masse est plutôt en faveur d'une lésion bénigne. Vous pouvez poursuivre la surveillance habituelle.")
-    + (near ? " Attention, le résultat est proche de la limite : un avis complémentaire est conseillé." : "")
-    + " Vérifiez que mon contour entoure bien la masse.");
+    <div class="chips">
+      <span class="chip">Seuil ${thr} %</span>
+      <span class="chip ${conf === "faible" ? "warn" : ""}">Confiance ${conf}</span>
+      <span class="chip strong">${todo}</span>
+      ${conf === "faible" ? '<span class="chip warn">Second avis conseillé</span>' : ""}
+      ${caseChip}
+    </div>
+    <p class="check">Vérifiez le contour sur l'image.</p>`, true);
+  rose.say(`Masse ${word.toLowerCase()}. ${pct} pour cent. ${todo}.`
+    + (conf === "faible" ? " Résultat proche du seuil : un second avis est conseillé." : ""));
   rose.mood(bad ? "concerned" : "happy");
-  const mark = $("mark");
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    mark.style.left = scalePosition(d.probability_malignant, d.threshold) + "%";
-  }));
+  // the ribbon fills up to the probability, the number counts up
+  const gauge = $("gauge"), num = $("pct");
+  if (calm) { gauge.setAttribute("stroke-dasharray", `${pct} 100`); num.textContent = pct; return; }
+  const t0 = performance.now(), D = 1600;
+  (function tick(now) {
+    const u = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - u, 3), v = pct * e;
+    gauge.setAttribute("stroke-dasharray", `${v.toFixed(2)} 100`);
+    num.textContent = Math.round(v);
+    if (u < 1) requestAnimationFrame(tick);
+  })(t0);
 }
 
 // Example cases (optional): site/assets/exemples/liste.json = [{"fichier": "cas1.png", "diagnostic": "bénigne"}, ...]
