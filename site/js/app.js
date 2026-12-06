@@ -1,12 +1,12 @@
-// OncoNet : analysis page. The analysis is told as a short sequence:
+// MammoLume : analysis page. The analysis is told as a short sequence:
 // scan line while the server works -> outline of the mass draws itself -> steps tick -> orientation appears.
-const API = (window.ONCONET_API || "").replace(/\/$/, "");
+const API = (window.MAMMOLUME_API || "").replace(/\/$/, "");
 const MAX = 8 * 1024 * 1024;
 const $ = id => document.getElementById(id);
 const drop = $("drop"), file = $("file"), preview = $("preview"), dropText = $("dropText"), stage = $("stage"),
   result = $("result"), go = $("go"), progress = $("progress"), examples = $("examples"), exList = $("exList");
-const rose = OncoRose.mount(document.querySelector("[data-rose]"));
-OncoRose.bindToggle($("voiceToggle"));
+const rose = MammoRose.mount(document.querySelector("[data-rose]"));
+MammoRose.bindToggle($("voiceToggle"));
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const T = calm ? () => 0 : ms => ms;               // no waiting when the user asked for reduced motion

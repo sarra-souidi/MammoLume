@@ -1,4 +1,4 @@
-# OncoNet - one app (site + analysis server)
+# MammoLume - one app (site + analysis server)
 
 ## 1. Get the model (Kaggle)
 Notebook finished -> Output tab -> download deploy_pkg.zip -> unzip.
@@ -29,4 +29,4 @@ and unzip it into site/assets/exemples/ (cas1.png ... cas8.png + liste.json). Th
 
 ## Quick open
 - Everything (site + analysis): double-click start.bat -> http://localhost:8000
-- Site only (preview): in the OncoNet_app folder run `npx serve` -> http://localhost:3000 (it redirects to the welcome page; the analysis needs start.bat running too).
+- Site only (preview): in the MammoLume folder run `npx serve` -> http://localhost:3000 (it redirects to the welcome page; the analysis needs start.bat running too).

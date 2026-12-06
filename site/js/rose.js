@@ -1,4 +1,4 @@
-// Rose : the OncoNet guide. An original character shaped like the pink ribbon.
+// Rose : the MammoLume guide. An original character shaped like the pink ribbon.
 // It blinks, floats, and speaks French with the browser's built-in voice (Web Speech API, no server needed).
 (function () {
   const RIBBON = "M152 252 C128 206 70 180 56 126 C40 58 70 14 100 14 C130 14 160 58 144 126 C130 180 72 206 48 252";
@@ -29,7 +29,7 @@
     </g>
   </svg>`;
 
-  const KEY = "onconet-voice";
+  const KEY = "mammolume-voice";
   const store = {
     get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
     set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -121,5 +121,5 @@
     render();
   }
 
-  window.OncoRose = { mount, bindToggle, ribbonPath: RIBBON };
+  window.MammoRose = { mount, bindToggle, ribbonPath: RIBBON };
 })();

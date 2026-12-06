@@ -1,4 +1,4 @@
-"""OncoNet API  -  POST /predict (one lesion crop) -> malignancy probability + segmentation overlay.
+"""MammoLume API  -  POST /predict (one lesion crop) -> malignancy probability + segmentation overlay.
 Run locally:  uvicorn api:app --port 8000        (needs the files of outputs/ produced by the lab)
 """
 import base64
@@ -35,7 +35,7 @@ ppo = PPO.load(str(ART / "ppo_seg"), device="cpu")
 nets = lab.load_nets(cfg, sorted(ART.glob("cnn_rl_fold*.pt")), "cpu")
 lock = threading.Lock()      # one prediction at a time (small CPU server)
 
-app = FastAPI(title="OncoNet API")
+app = FastAPI(title="MammoLume API")
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET", "POST"], allow_headers=["*"])
 
 

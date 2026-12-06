@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if(!location.pathname.endsWith("/")&&!location.pathname.endsWith(".html"))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OncoNet : un second regard sur les masses du sein</title>
+<title>MammoLume : un second regard sur les masses du sein</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 
 <div class="ribbon-band">
   <header class="top">
-    <a class="logo" href="./"><img src="favicon.svg" alt="" width="28" height="28">OncoNet</a>
+    <a class="logo" href="./"><img src="favicon.svg" alt="" width="28" height="28">MammoLume</a>
     <nav>
       <button class="voice" id="voiceToggle" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Voix de Rose activée</span></button>
       <a class="btn light small" href="bilan.html">Analyser une image</a>
@@ -24,7 +24,7 @@
   <section class="hero">
     <div class="hero-text">
       <h1>Chaque masse mérite un second regard.</h1>
-      <p class="lead">OncoNet délimite la masse sur votre cliché, étudie sa forme et sa texture, et vous donne en quelques secondes une orientation claire : plutôt bénigne, ou à explorer.</p>
+      <p class="lead">MammoLume délimite la masse sur votre cliché, étudie sa forme et sa texture, et vous donne en quelques secondes une orientation claire : plutôt bénigne, ou à explorer.</p>
       <div class="actions">
         <a class="btn light" href="bilan.html">Analyser une image</a>
         <a class="btn outline-light" href="#demo">Voir comment ça marche</a>
@@ -116,13 +116,13 @@
 </main>
 
 <footer>
-  <p>OncoNet est un prototype de recherche réalisé dans un cadre universitaire. Ce n'est pas un dispositif médical : il ne doit pas servir à poser un diagnostic. Aucune image n'est conservée ; utilisez des images anonymisées.</p>
+  <p>MammoLume est un prototype de recherche réalisé dans un cadre universitaire. Ce n'est pas un dispositif médical : il ne doit pas servir à poser un diagnostic. Aucune image n'est conservée ; utilisez des images anonymisées.</p>
 </footer>
 
 <script src="js/rose.js"></script>
 <script>
-  const rose = OncoRose.mount(document.querySelector("[data-rose]"));
-  OncoRose.bindToggle(document.getElementById("voiceToggle"));
+  const rose = MammoRose.mount(document.querySelector("[data-rose]"));
+  MammoRose.bindToggle(document.getElementById("voiceToggle"));
   // the demo film plays once, when it scrolls into view
   const film = document.getElementById("demoFilm");
   if ("IntersectionObserver" in window) {

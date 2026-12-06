@@ -1,4 +1,4 @@
-"""One server for everything: the analysis API (api.py) + the OncoNet website (folder 'site').
+"""One server for everything: the analysis API (api.py) + the MammoLume website (folder 'site').
 Run:  uvicorn server:app --port 8000   then open http://localhost:8000"""
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles

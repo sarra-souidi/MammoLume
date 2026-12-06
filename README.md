@@ -1,8 +1,8 @@
-# OncoNet
+# MammoLume
 
 **Un second regard sur les masses du sein, en quelques secondes.**
 
-OncoNet est une application web d'aide à la lecture des mammographies. Le médecin dépose l'image recadrée d'une masse ; Rose, l'assistante d'OncoNet, délimite son contour, étudie sa forme et sa texture, puis donne une orientation : *plutôt bénigne* ou *à explorer*, avec une conduite suggérée.
+MammoLume est une application web d'aide à la lecture des mammographies. Le médecin dépose l'image recadrée d'une masse ; Rose, l'assistante de MammoLume, délimite son contour, étudie sa forme et sa texture, puis donne une orientation : *plutôt bénigne* ou *à explorer*, avec une conduite suggérée.
 
 > Prototype de recherche réalisé dans un cadre universitaire (Projet Breast Cancer Lab, Esprit 2026-2027). Ce n'est pas un dispositif médical : il ne doit pas servir à poser un diagnostic.
 
@@ -20,10 +20,10 @@ Les modèles ont été entraînés sur le jeu de données **CBIS-DDSM** (Kaggle)
 
 1. **Cloner le dépôt**
    ```bash
-   git clone https://github.com/sarra-souidi/OncoNet.git
+   git clone https://github.com/sarra-souidi/MammoLume.git
    ```
-2. **Télécharger les modèles** : onglet **Releases** du dépôt → `OncoNet-modeles.zip`.
-   Décompresser les 8 fichiers dans `OncoNet\backend\outputs\` :
+2. **Télécharger les modèles** : onglet **Releases** du dépôt → le fichier zip des modèles.
+   Décompresser les 8 fichiers dans `MammoLume\backend\outputs\` :
    `ppo_seg.zip`, `ann_rl_both.joblib`, `deploy_cfg.json`, `cnn_rl_fold0.pt` … `cnn_rl_fold4.pt`.
 3. **Installer** (une seule fois) : installer **Python 3.13** depuis python.org (cocher *Add to PATH*), puis double-cliquer sur `setup.bat` (environ 1 à 2 Go à télécharger).
 4. **Lancer** : double-cliquer sur `start.bat`. Le navigateur s'ouvre sur `http://localhost:8000`.
@@ -32,7 +32,7 @@ Les modèles ont été entraînés sur le jeu de données **CBIS-DDSM** (Kaggle)
 ## Organisation du projet
 
 ```
-OncoNet/
+MammoLume/
 ├── backend/            serveur d'analyse (FastAPI)
 │   ├── api.py          POST /predict : image -> orientation + contour
 │   ├── lab.py          pipeline du lab (segmentation RL, caractéristiques, CNN, ANN)
