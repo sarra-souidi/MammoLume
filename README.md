@@ -2,7 +2,7 @@
 
 **Un second regard sur les masses du sein, en quelques secondes.**
 
-MammoLume est une application web d'aide à la lecture des mammographies. Le médecin dépose l'image recadrée d'une masse ; Rose, l'assistante de MammoLume, délimite son contour, étudie sa forme et sa texture, puis donne un résultat clair : *masse bénigne* ou *masse maligne*, avec la probabilité de malignité, le niveau de confiance et une conduite suggérée.
+MammoLume est une application web d'aide à la lecture des mammographies. Le médecin dépose l'image recadrée d'une masse ; Rose, l'assistante de MammoLume, délimite son contour, étudie sa forme et sa texture, puis donne un résultat clair : *masse bénigne* ou *masse maligne*, avec le niveau de certitude et une conduite suggérée.
 
 > Prototype de recherche réalisé dans un cadre universitaire (Projet Breast Cancer Lab, Esprit 2026-2027). Ce n'est pas un dispositif médical : il ne doit pas servir à poser un diagnostic.
 
@@ -12,7 +12,7 @@ MammoLume est une application web d'aide à la lecture des mammographies. Le mé
 2. **Agent d'apprentissage par renforcement (PPO)** : il délimite la masse, action après action.
 3. **Extraction des caractéristiques** : forme, intensité, texture, et les scores de 5 réseaux CNN (ResNet18).
 4. **Classification** par un réseau de neurones (ANN).
-5. **Résultat** affiché au médecin (bénigne ou maligne, probabilité, confiance), avec le contour de la masse sur l'image.
+5. **Résultat** affiché au médecin (bénigne ou maligne, certitude, conduite suggérée), avec le contour de la masse sur l'image.
 
 Les modèles ont été entraînés sur le jeu de données **CBIS-DDSM** (Kaggle) avec le notebook `Breast_Cancer_Lab_v12_kaggle.ipynb`.
 

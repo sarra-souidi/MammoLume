@@ -145,9 +145,8 @@ function confidence(p, t) {
 
 function showResult(d) {
   const bad = d.label === "malignant";
-  const p = d.probability_malignant, t = d.threshold;
-  const pct = Math.round(p * 100), thr = Math.round(t * 100);
-  const conf = confidence(p, t);
+  const conf = confidence(d.probability_malignant, d.threshold);
+  const level = { "élevée": 3, "modérée": 2, "faible": 1 }[conf];
   const word = bad ? "Maligne" : "Bénigne";
   const todo = bad ? "Biopsie à discuter" : "Surveillance habituelle";
   let caseChip = "";
@@ -156,44 +155,34 @@ function showResult(d) {
     caseChip = `<span class="chip ${ok ? "good" : "warn"}">Diagnostic réel : ${currentCase.diagnostic} ${ok ? "✓" : "✗"}</span>`;
   }
   const R = MammoRose.ribbonPath;
+  const mini = on => `<svg viewBox="0 0 200 262" class="mini ${on ? "on" : ""}" aria-hidden="true"><path d="${R}" fill="none" stroke-width="34"/></svg>`;
   setResult(bad ? "bad" : "ok", `
     <div class="verdict-row">
-      <svg class="ribbon-gauge" viewBox="0 0 200 262" aria-hidden="true">
-        <defs><linearGradient id="gaugeFill" x1="0" y1="0" x2="1" y2="1">
+      <svg class="ribbon-seal" viewBox="0 0 200 262" aria-hidden="true">
+        <defs><linearGradient id="sealFill" x1="0" y1="0" x2="1" y2="1">
           ${bad ? '<stop offset="0" stop-color="#FF8DB8"/><stop offset="1" stop-color="#B8236A"/>'
                 : '<stop offset="0" stop-color="#8fd3b6"/><stop offset="1" stop-color="#2E8B6A"/>'}
         </linearGradient></defs>
         <path d="${R}" fill="none" stroke="#f3e3ea" stroke-width="26"/>
-        <path id="gauge" d="${R}" pathLength="100" fill="none" stroke="url(#gaugeFill)" stroke-width="26" stroke-dasharray="0 100"/>
+        <path class="seal" d="${R}" pathLength="1" fill="none" stroke="url(#sealFill)" stroke-width="26"/>
       </svg>
       <div class="verdict-text">
         <span class="res-tag">Masse</span>
         <h3>${word}</h3>
-        <div class="big-pct"><b id="pct">0</b><span>%</span></div>
-        <span class="pct-label">probabilité de malignité</span>
+        <div class="certainty" role="img" aria-label="Certitude ${conf}">
+          <span class="minis">${mini(level >= 1)}${mini(level >= 2)}${mini(level >= 3)}</span>
+          <span>Certitude ${conf}</span>
+        </div>
       </div>
     </div>
     <div class="chips">
-      <span class="chip">Seuil ${thr} %</span>
-      <span class="chip ${conf === "faible" ? "warn" : ""}">Confiance ${conf}</span>
       <span class="chip strong">${todo}</span>
       ${conf === "faible" ? '<span class="chip warn">Second avis conseillé</span>' : ""}
       ${caseChip}
     </div>
     <p class="check">Vérifiez le contour sur l'image.</p>`, true);
-  rose.say(`Masse ${word.toLowerCase()}. ${pct} pour cent. ${todo}.`
-    + (conf === "faible" ? " Résultat proche du seuil : un second avis est conseillé." : ""));
+  rose.say(`Masse ${word.toLowerCase()}. ${todo}.` + (conf === "faible" ? " Un second avis est conseillé." : ""));
   rose.mood(bad ? "concerned" : "happy");
-  // the ribbon fills up to the probability, the number counts up
-  const gauge = $("gauge"), num = $("pct");
-  if (calm) { gauge.setAttribute("stroke-dasharray", `${pct} 100`); num.textContent = pct; return; }
-  const t0 = performance.now(), D = 1600;
-  (function tick(now) {
-    const u = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - u, 3), v = pct * e;
-    gauge.setAttribute("stroke-dasharray", `${v.toFixed(2)} 100`);
-    num.textContent = Math.round(v);
-    if (u < 1) requestAnimationFrame(tick);
-  })(t0);
 }
 
 // Example cases (optional): site/assets/exemples/liste.json = [{"fichier": "cas1.png", "diagnostic": "bénigne"}, ...]
