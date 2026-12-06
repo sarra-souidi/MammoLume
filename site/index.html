@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>if(!location.pathname.endsWith("/")&&!location.pathname.endsWith(".html"))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OncoNet : un second regard sur les masses du sein</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+
+<div class="ribbon-band">
+  <header class="top">
+    <a class="logo" href="./"><img src="favicon.svg" alt="" width="28" height="28">OncoNet</a>
+    <nav>
+      <button class="voice" id="voiceToggle" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Voix de Rose activée</span></button>
+      <a class="btn light small" href="bilan.html">Analyser une image</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Chaque masse mérite un second regard.</h1>
+      <p class="lead">OncoNet délimite la masse sur votre cliché, étudie sa forme et sa texture, et vous donne en quelques secondes une orientation claire : plutôt bénigne, ou à explorer.</p>
+      <div class="actions">
+        <a class="btn light" href="bilan.html">Analyser une image</a>
+        <a class="btn outline-light" href="#demo">Voir comment ça marche</a>
+      </div>
+    </div>
+
+    <div class="rose rose-hero" data-rose>
+      <p class="rose-bubble" aria-live="polite">Bonjour docteur ! Je suis Rose. Déposez l'image d'une masse : je vous montre son contour et je vous donne mon orientation.</p>
+      <p class="rose-tip">Cliquez sur Rose pour l'entendre</p>
+    </div>
+  </section>
+</div>
+
+<main>
+  <section class="demo" id="demo" aria-labelledby="demo-title">
+    <figure class="film demo-film" id="demoFilm">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Illustration : le contour d'une masse se dessine sur un cliché">
+        <defs>
+          <filter id="tissue" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.006 0.035" numOctaves="4" seed="7"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.66  0 0 0 0 0.72  0 0 0 1.7 -0.62"/>
+          </filter>
+          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0"/></filter>
+          <filter id="mass-soft" x="-30%" y="-30%" width="160%" height="160%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="18"/>
+            <feGaussianBlur stdDeviation="5"/>
+          </filter>
+          <radialGradient id="mass-fill" cx="50%" cy="48%" r="55%">
+            <stop offset="0" stop-color="#e9eef3" stop-opacity=".95"/>
+            <stop offset=".6" stop-color="#c9d1da" stop-opacity=".75"/>
+            <stop offset="1" stop-color="#9aa6b2" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FF8DB8" stop-opacity="0"/>
+            <stop offset=".85" stop-color="#FF8DB8" stop-opacity=".3"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity=".9"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="400" fill="#0d131b"/>
+        <rect width="400" height="400" filter="url(#tissue)"/>
+        <path filter="url(#mass-soft)" fill="url(#mass-fill)"
+              d="M196 118c34-6 66 14 80 42 13 26 30 40 24 70-6 31-34 44-52 66-18 21-50 22-74 9-25-13-52-24-58-56-6-30 6-50 14-74 10-31 32-52 66-57z"/>
+        <rect width="400" height="400" filter="url(#grain)"/>
+        <path class="outline" pathLength="1"
+              d="M194 112c38-6 72 16 87 46 13 26 31 42 25 73-6 33-36 47-55 70-19 22-53 23-78 9-27-14-55-26-61-60-6-31 6-52 15-77 10-32 32-55 67-61z"/>
+        <rect class="scanline" x="0" y="-120" width="400" height="120" fill="url(#scan)"/>
+      </svg>
+      <figcaption><span class="dot"></span>Contour de la masse délimité</figcaption>
+    </figure>
+    <div class="demo-text">
+      <h2 id="demo-title">Vous voyez ce que Rose a regardé.</h2>
+      <p>Avant toute orientation, Rose trace le contour de la masse directement sur votre image. D'un coup d'œil, vous vérifiez que c'est bien la bonne zone.</p>
+      <ol class="steps">
+        <li><span class="num">1</span><div><h3>Vous déposez l'image</h3><p>Le cliché recadré autour de la masse, avec un peu de tissu autour.</p></div></li>
+        <li><span class="num">2</span><div><h3>Rose délimite la masse</h3><p>Le contour rose se dessine sur l'image, sous vos yeux.</p></div></li>
+        <li><span class="num">3</span><div><h3>Vous recevez une orientation</h3><p>Plutôt bénigne, ou à explorer, avec une conduite suggérée.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="frame" aria-labelledby="frame-title">
+    <h2 id="frame-title">Une aide à la lecture, jamais un diagnostic</h2>
+    <div class="frame-cols">
+      <div>
+        <h3>Rose vous aide à</h3>
+        <ul>
+          <li>obtenir un deuxième regard immédiat sur une masse ;</li>
+          <li>repérer les images qui méritent un avis complémentaire ;</li>
+          <li>vérifier visuellement la zone étudiée.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Rose ne remplace pas</h3>
+        <ul>
+          <li>l'examen clinique et la lecture du radiologue ;</li>
+          <li>la biopsie et l'analyse anatomopathologique ;</li>
+          <li>votre jugement face à la patiente.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Prêt pour un second regard ?</h2>
+    <a class="btn" href="bilan.html">Analyser une image</a>
+  </section>
+</main>
+
+<footer>
+  <p>OncoNet est un prototype de recherche réalisé dans un cadre universitaire. Ce n'est pas un dispositif médical : il ne doit pas servir à poser un diagnostic. Aucune image n'est conservée ; utilisez des images anonymisées.</p>
+</footer>
+
+<script src="js/rose.js"></script>
+<script>
+  const rose = OncoRose.mount(document.querySelector("[data-rose]"));
+  OncoRose.bindToggle(document.getElementById("voiceToggle"));
+  // the demo film plays once, when it scrolls into view
+  const film = document.getElementById("demoFilm");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { film.classList.add("play"); ob.disconnect(); } }),
+      { threshold: 0.45 }).observe(film);
+  } else film.classList.add("play");
+</script>
+</body>
+</html>

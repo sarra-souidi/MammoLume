@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OncoNet : analyser une masse</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-bilan">
+<div class="bilan-band">
+  <header class="top">
+    <a class="logo" href="./"><img src="favicon.svg" alt="" width="28" height="28">OncoNet</a>
+    <nav>
+      <button class="voice" id="voiceToggle" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Voix de Rose activée</span></button>
+      <a class="btn light small" href="./">Accueil</a>
+    </nav>
+  </header>
+  <div class="bilan-head">
+    <h1>Analyser une masse</h1>
+    <p class="lead">Déposez l'image recadrée autour de la masse, avec un peu de tissu autour. Rose s'occupe du reste.</p>
+  </div>
+</div>
+
+<main>
+  <section class="bilan">
+    <div class="layout">
+      <div class="film-col">
+        <label class="film drop" id="drop" for="file" tabindex="0">
+          <input id="file" type="file" accept="image/png,image/jpeg" hidden>
+          <div class="drop-empty" id="dropText">
+            <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 31V11m0 0-8 8m8-8 8 8M10 30v5a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <strong>Déposez l'image ici</strong>
+            <span>ou cliquez pour choisir un fichier (JPG ou PNG, 8 Mo maximum)</span>
+          </div>
+          <img id="preview" alt="Image chargée" hidden>
+          <div class="stage" id="stage" hidden></div>
+          <div class="scanline-box" aria-hidden="true"><div class="scanline-bar"></div></div>
+        </label>
+        <p class="hint">Image <strong>anonymisée</strong> uniquement. Elle n'est pas conservée après l'analyse.</p>
+
+        <div class="examples" id="examples" hidden>
+          <h2>Ou essayez avec un cas d'exemple</h2>
+          <div class="ex-list" id="exList"></div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="rose rose-side" data-rose>
+          <p class="rose-bubble" aria-live="polite">Déposez une image : je m'occupe de délimiter la masse.</p>
+        </div>
+
+        <button class="btn block" id="go" type="button" disabled>Lancer l'analyse</button>
+
+        <ol class="progress" id="progress" hidden>
+          <li data-step="0">Lecture de l'image</li>
+          <li data-step="1">Délimitation de la masse</li>
+          <li data-step="2">Étude de la forme et de la texture</li>
+          <li data-step="3">Orientation</li>
+        </ol>
+
+        <div class="result" id="result" aria-live="polite" hidden></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>OncoNet est un prototype de recherche réalisé dans un cadre universitaire. Ce n'est pas un dispositif médical : il ne doit pas servir à poser un diagnostic.</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/rose.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
